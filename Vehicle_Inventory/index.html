@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicle Inventory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, button {
+      margin-top: 5px;
+      padding: 6px;
+    }
+    section {
+      margin-bottom: 25px;
+      padding: 15px;
+      border: 1px solid #ccc;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Vehicle Inventory Management</h2>
+
+  <!-- Retrieve Vehicle -->
+  <section>
+    <h3>Retrieve Vehicle</h3>
+
+    <label>Enter Vehicle ID:</label><br>
+    <input type="text" id="searchId"><br><br>
+
+    <button onclick="retrieveVehicle()">Retrieve</button>
+  </section>
+
+  <!-- Update Vehicle -->
+  <section>
+    <h3>Update Vehicle</h3>
+
+    <label>Vehicle ID:</label><br>
+    <input type="text" id="updateId"><br><br>
+
+    <label>New Make:</label><br>
+    <input type="text" id="newMake"><br><br>
+
+    <label>New Model:</label><br>
+    <input type="text" id="newModel"><br><br>
+
+    <label>New Year:</label><br>
+    <input type="number" id="newYear"><br><br>
+
+    <button onclick="updateVehicle()">Update</button>
+  </section>
+
+  <!-- Delete Vehicle -->
+  <section>
+    <h3>Delete Vehicle</h3>
+
+    <label>Enter Vehicle ID:</label><br>
+    <input type="text" id="deleteId"><br><br>
+
+    <button onclick="deleteVehicle()">Delete</button>
+  </section>
+
+  <!-- Output -->
+  <h3>Output</h3>
+  <pre id="output"></pre>
+
+  <script>
+    // Sample data for testing
+    let vehicles = [
+      { vehicleID: "V1", make: "Honda", model: "City", year: 2022 },
+      { vehicleID: "V2", make: "Toyota", model: "Innova", year: 2021 }
+    ];
+
+    function retrieveVehicle() {
+      let id = document.getElementById("searchId").value;
+      let result = null;
+
+      for (let v of vehicles) {
+        if (v.vehicleID === id) {
+          result = v;
+          break;
+        }
+      }
+
+      document.getElementById("output").textContent =
+        result ? JSON.stringify(result, null, 2) : "Vehicle not found";
+    }
+
+    function updateVehicle() {
+      let id = document.getElementById("updateId").value;
+
+      for (let i = 0; i < vehicles.length; i++) {
+        if (vehicles[i].vehicleID === id) {
+          if (newMake.value) vehicles[i].make = newMake.value;
+          if (newModel.value) vehicles[i].model = newModel.value;
+          if (newYear.value) vehicles[i].year = newYear.value;
+
+          output.textContent =
+            "Updated Vehicle:\n" + JSON.stringify(vehicles[i], null, 2);
+          return;
+        }
+      }
+
+      output.textContent = "Vehicle not found";
+    }
+
+    function deleteVehicle() {
+      let id = document.getElementById("deleteId").value;
+
+      for (let i = 0; i < vehicles.length; i++) {
+        if (vehicles[i].vehicleID === id) {
+          vehicles.splice(i, 1);
+          output.textContent = "Vehicle deleted successfully";
+          return;
+        }
+      }
+
+      output.textContent = "Vehicle not found";
+    }
+  </script>
+
+</body>
+</html>
